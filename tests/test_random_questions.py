@@ -23,7 +23,7 @@ def random_quadratic():
 
 def random_linear():
     """ax + b = c, solved for x."""
-    a, x, b = random.randint(2, 9), random.randint(-12, 12), random.randint(-20, 20)
+    a, x, b = random.randint(2, 9), random.randint(-12, 12), random.choice([i for i in range(-20, 21) if i])
     c = a * x + b
     return [f"{a}x + ({b}) = {c}", f"{a}x = {c} - ({b})", f"{a}x = {c - b}", f"x = {x}"], (a, b, c, x)
 
