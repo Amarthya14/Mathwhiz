@@ -55,7 +55,7 @@ Rules:
 - One entry per written line, top to bottom. Do not include the question itself as a step.
 - If a line starts with "=", keep it, e.g. "= 2*(1/2) + 1/2".
 - Plain maths syntax: ^ for powers, * optional, sqrt() for roots, / for fractions, pi for π.
-  Keep the degree sign exactly as written, e.g. sin(30°). Write 22/7 or 3.14 if that is what the student wrote.
+  Keep the degree sign exactly as written, e.g. sin(30°). Write squared trig as tan(45°)^2, not tan^2. Write 22/7 or 3.14 if that is what the student wrote.
   Write two answers as "x = 3 or x = -1/2".
 - "box" is where that line sits on the image, scaled 0-1000.
 - question_math examples: "Solve 2x²-5x-3=0" → "2x^2-5x-3=0". "Evaluate 2 sin 30° + cos 60°" → "2*sin(30°)+cos(60°)".

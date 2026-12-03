@@ -97,3 +97,11 @@ def test_plain_value_matches_named_value():
 
 def test_given_value_is_not_the_question():
     assert checker.correct_answer("r = 7 cm") is None  # so the AI decides when the student has finished
+
+
+def test_textbook_trig_notation():
+    # NCERT Class 10, Exercise 8.2 Q1(ii): the answer is 2
+    assert checker.correct_answer("2 tan²45° + cos²30° − sin²60°") == {2}
+    assert checker.correct_answer("2tan^2(45°)+cos^2(30°)-sin^2(60°)") == {2}
+    assert checker.correct_answer("cosec 30°") == {2}
+    assert checker.correct_answer("2 sec 60°") == {4}  # "sec" here is a trig function, not seconds

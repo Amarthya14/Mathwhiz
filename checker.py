@@ -13,14 +13,26 @@ from sympy.parsing.sympy_parser import (
 TRANSFORMS = standard_transformations + (implicit_multiplication_application, convert_xor)
 
 
+TRIG = re.compile(r"(?<![a-z])(sin|cos|tan|cot|sec|csc)\s*(\^\s*\d|\*\*\s*\d|[²³])?\s*(\([^()]*\)|\d+(?:\.\d+)?\s*°?)")
+
+
+def _trig(match) -> str:
+    """Textbook trig → SymPy: "tan²45°" / "tan^2(45°)" → "tan(45°)**2", "sin 30°" → "sin(30°)"."""
+    name, power, arg = match.groups()
+    arg = arg[1:-1] if arg.startswith("(") else arg
+    power = {"²": "2", "³": "3"}.get(power, (power or "").lstrip("^*").strip())
+    return f"{name}({arg})" + (f"**{power}" if power else "")
+
+
 def _clean(s: str) -> str:
+    s = TRIG.sub(_trig, s.replace("cosec", "csc"))  # before ² is replaced below, so tan²45° stays one unit
     s = s.strip().replace("−", "-").replace("×", "*").replace("÷", "/").replace("²", "**2").replace("³", "**3")
     s = s.replace("√", "sqrt").replace("π", "pi").replace("==", "=")
     s = s.replace("°", "*pi/180")  # sin(30°) → sin(30*pi/180): SymPy works in radians
     s = s.lstrip("= ")  # students often start a line with "= ...", which just continues the line above
     # Units after a number ("7 cm", "308 cm²") aren't maths: remove them. Single letters like m are
     # left alone, because in algebra "5m" means 5 × m.
-    s = re.sub(r"(?<=[\d)])\s*(cm|mm|km|kg|sec|min|hrs?|rs|sq)\b(\s*(\*\*|\^)\s*[23])?", "", s, flags=re.I)
+    s = re.sub(r"(?<=[\d)])\s*(cm|mm|km|kg|min|hrs?|rs|sq)\b(\s*(\*\*|\^)\s*[23])?", "", s, flags=re.I)
     return s
 
 

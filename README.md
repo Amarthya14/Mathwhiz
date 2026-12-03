@@ -72,7 +72,7 @@ The `.env` file is in `.gitignore`, so no key is committed. If you deploy it on 
 pytest
 ```
 
-18 tests for the maths checker. They don't need an API key.
+19 tests for the maths checker. They don't need an API key.
 
 ## Files
 
