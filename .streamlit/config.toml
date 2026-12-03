@@ -1,0 +1,14 @@
+# Warm, friendly light theme (same for every student, whatever their computer's dark/light setting)
+[theme]
+base = "light"
+primaryColor = "#F26B3A"
+backgroundColor = "#FFF8F0"
+secondaryBackgroundColor = "#FFEFE0"
+textColor = "#2B2118"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"  # hides developer buttons like "Deploy" from students
