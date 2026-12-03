@@ -6,7 +6,7 @@ MathWhiz is a maths tutor for Class 10 students. You upload a photo of a questio
 
 I built this for the Seekho AI Intern Stage 1 assignment.
 
-**Demo video:** add link here
+**Demo video:** https://youtu.be/b8bOkWUAgu4
 
 ## Why I built it this way
 
