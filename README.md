@@ -72,7 +72,9 @@ The `.env` file is in `.gitignore`, so no key is committed. If you deploy it on 
 pytest
 ```
 
-19 tests for the maths checker. They don't need an API key.
+23 tests for the maths checker. They don't need an API key.
+
+`test_checker.py` checks specific cases (NCERT style answers, units, trig notation). `test_random_questions.py` makes up 200 random questions nobody has seen, plants a typical student mistake on a random line, and checks the checker finds exactly that line. It also checks that correct working is never flagged as wrong.
 
 ## Files
 
@@ -83,7 +85,7 @@ pytest
 | `checker.py` | SymPy checks: which line is wrong, is the answer finished, is a hint leaking the answer |
 | `tutor.py` | Gets the mistake and hints from Gemini, applies the answer block, unit reminder |
 | `ui.py` | Styling: step bar, coloured lines, hint cards |
-| `tests/test_checker.py` | Tests for `checker.py` |
+| `tests/` | Tests for `checker.py`, including random unseen questions |
 
 ## Limitations
 
